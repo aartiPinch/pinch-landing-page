@@ -5,11 +5,11 @@ import { FaFacebook, FaLinkedin, FaInstagram, FaMedium } from 'react-icons/fa';
 
 const Footer = ({ scrollToForm }) => {
     return (
-        <footer className="bg-white border-t border-gray-100 py-12 px-6 text-sm text-gray-600">
+        <footer className="bg-white border-t border-gray-100 py-12 px-6 text-sm text-gray-600 text-center">
             <img
                 src="/logo-pinch.png"
                 alt="Pinch Concierge"
-                className="w-[150px] h-[60px] object-contain"
+                className="w-[150px] h-[60px] object-contain mx-auto"
             />
             <div className="max-w-6xl mx-auto text-center">
                 {/* CTA */}
@@ -19,7 +19,7 @@ const Footer = ({ scrollToForm }) => {
                         <span className="italic">of Effortless Living</span>
                     </h2>
                     <p className="mt-3 max-w-md mx-auto text-gray-600 text-sm">
-                        From daily tasks to life’s biggest moments, let us handle the details so you can focus on what truly matters.
+                        From daily tasks to life’s biggest moments, let us handle the <br /> details so you can focus on what truly matters.
                     </p>
                     <button
                         onClick={() => {

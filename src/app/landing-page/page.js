@@ -1,7 +1,8 @@
 'use client'
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-
+import SideNavbar from '../components/Sidenavbar';
+import ScrollableCards from '../components/ScrollableCards';
 import { useState, useEffect, useRef } from 'react';
 
 export default function HomePage() {
@@ -23,6 +24,7 @@ export default function HomePage() {
                 'Manage Home Deliveries',
                 'Organize Home',
             ],
+            image: '/home-management.png'
         },
         {
             title: 'Lifestyle & Personal Assistance',
@@ -33,6 +35,7 @@ export default function HomePage() {
                 'Buy a Coffee Machine',
                 'Schedule Dry Cleaning',
             ],
+            image: '/lifestyle.png'
         },
         {
             title: 'Events & Celebrations',
@@ -44,36 +47,42 @@ export default function HomePage() {
                 'Arrange Pet Services',
                 'Decor Assistance',
             ],
+            image: '/events.png'
         },
         {
             title: 'Travel & Leisure',
             description:
                 'Complete travel planning and vookiing services.',
             tags: ['Plan a Trip', 'Book Flights', 'Book Hotels', 'Apply for a Visa'],
+            image: '/travel.png'
         },
         {
             title: 'Health & Wellness',
             description:
                 'Personal well-being and health-focues assistance.',
             tags: ['Recommend Physiotherapist', 'Book yoga Class', 'Source Nutraceutic'],
+            image: '/health.png',
         },
         {
             title: 'Education & Learning',
             description:
                 'Support for personal growth and family learning needs.',
             tags: ['Find a Tutor'],
+            image: '/education.png'
         },
         {
             title: 'Errands & Deliveries',
             description:
                 'Quick tasks and daily operational errands',
             tags: ['Pick-up a Package', 'Deliver Gifts'],
+            image: '/enders.png'
         },
         {
             title: 'Home & Lifestyle Curation',
             description:
                 'Sourcing and recommending products for a refined lifestyle',
             tags: ['Recommend dinning Tables', 'Buy a Coffee Machine'],
+            image: '/curation.png'
         },
     ];
     const testimonials = [
@@ -116,6 +125,8 @@ export default function HomePage() {
                 'The subscription fee is prepaid. Any additional expenses are billed on actuals and are managed from your advances, keeping it simple and seamless. ',
         },
     ];
+
+
 
     // Auto-slide every 3 seconds
     useEffect(() => {
@@ -162,7 +173,6 @@ export default function HomePage() {
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
-
         setIsSubmitting(true); // start loader
         setSubmissionMessage(''); // clear old message
 
@@ -213,47 +223,41 @@ export default function HomePage() {
     };
 
     return (
-        <main className="min-h-screen bg-white">
-            <Navbar />
+        <main className="min-h-screen bg-white relative">
+            <SideNavbar />
 
-            {/* HERO / FORM SECTION */}
-            <div ref={formRef} className="max-w-6xl mx-auto px-6 py-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-                    {/* LEFT: Heading + subtext */}
-                    <div className="pt-6">
-                        <h1 className="text-2xl md:text-5xl font-serif text-gray-900 max-w-xl leading-tight">
-                            Your Personal Concierge for a{' '}
-                            <span className="begum italic">Seamless Life</span>
-                        </h1>
+            {/* Page content shifted to the right to avoid overlapping the sidebar */}
+            <div className="ml-[20vw] w-[80vw]">
+                <Navbar />
 
-                        <p className="mt-4 text-gray-600 max-w-md">
-                            From luxury travel to everyday errands, we handle it all with
-                            personalized care.
-                        </p>
-                    </div>
+                {/* HERO / FORM SECTION */}
+                <div ref={formRef} className="max-w-6xl mx-auto px-6 py-10">
+                    {/* Stack content vertically on desktop and mobile */}
+                    <div className="flex flex-col items-left gap-10">
+                        {/* Heading + Subtext */}
+                        <div className="text-left max-w-3xl">
+                            <h1 className="text-xl md:text-5xl font-serif text-gray-900 leading-tight">
+                                Your Personal Concierge<br />
+                                <span className="begum italic">for a Seamless Life</span>
+                            </h1>
 
-                    {/* RIGHT: Image container with gold frame + glass form */}
-                    <div className="flex justify-center md:justify-end">
-                        <div
-                            className="rounded-3xl p-1"
-                            style={{
-                                background:
-                                    'linear-gradient(135deg, rgba(245,158,11,0.22), rgba(224,163,10,0.12))',
-                            }}
-                        >
+                            <p className="mt-4 text-gray-600 text-lg">
+                                From luxury travel to everyday errands,<br /> we handle it all with personalized care.
+                            </p>
+                        </div>
+
+
+
+                        <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl">
                             <div
-                                className="relative rounded-2xl overflow-hidden shadow-2xl w-[320px] md:w-[380px]"
+                                className="w-full h-[400px] md:h-[500px] bg-cover bg-center relative"
                                 style={{
                                     backgroundImage: 'url("/form-bg.png")',
-                                    backgroundSize: 'cover',
-                                    backgroundPosition: 'center',
                                 }}
                             >
-                                <div className="p-6 md:p-7 bg-black/35 backdrop-blur-md">
-                                    <h2 className="text-white text-lg font-semibold mb-4">
-                                        Plan Your Experience
-                                    </h2>
-
+                                {/* Form Overlay */}
+                                <div className="absolute top-1/2 right-6 md:right-12 transform -translate-y-1/2 bg-black/35 backdrop-blur-md rounded-2xl p-6 md:p-8 max-w-sm w-full">
+                                    <h2 className="text-white text-lg font-semibold mb-4">Plan Your Experience</h2>
                                     <form onSubmit={handleFormSubmit} className="space-y-3">
                                         <input
                                             type="text"
@@ -261,16 +265,11 @@ export default function HomePage() {
                                             value={name}
                                             onChange={(e) => {
                                                 const input = e.target.value;
-                                                // Allow only letters and spaces
-                                                if (/^[a-zA-Z\s]*$/.test(input)) {
-                                                    setName(input);
-                                                }
+                                                if (/^[a-zA-Z\s]*$/.test(input)) setName(input);
                                             }}
                                             className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             required
                                         />
-
-
                                         <input
                                             type="email"
                                             placeholder="Email"
@@ -279,23 +278,17 @@ export default function HomePage() {
                                             className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             required
                                         />
-
                                         <input
                                             type="tel"
                                             placeholder="Phone Number (WhatsApp Preferred)"
                                             value={phone}
                                             onChange={(e) => {
                                                 const input = e.target.value;
-                                                // Allow only digits, and limit to 10 characters
-                                                if (/^\d{0,10}$/.test(input)) {
-                                                    setPhone(input);
-                                                }
+                                                if (/^\d{0,10}$/.test(input)) setPhone(input);
                                             }}
                                             className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             required
                                         />
-
-
                                         <textarea
                                             placeholder="Tell us what you need help with..."
                                             value={message}
@@ -304,7 +297,6 @@ export default function HomePage() {
                                             rows="3"
                                             required
                                         />
-
                                         <button
                                             type="submit"
                                             disabled={isSubmitting}
@@ -313,156 +305,324 @@ export default function HomePage() {
                                         >
                                             {isSubmitting ? 'Submitting...' : 'Request Assistance'}
                                         </button>
-                                        {submissionMessage && (
-                                            <p className={`text-sm mt-3 text-center ${isSuccess ? 'text-green-600' : 'text-red-600'}`}>
-                                                {submissionMessage}
-                                            </p>
-                                        )}
-
                                     </form>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
-            </div>
 
-            {/* SERVICES SECTION */}
-            <section className="px-6 py-1 bg-white max-w-5xl mx-auto">
-                <div className="text-center max-w-2xl mx-auto mb-12">
-                    <h2 className="text-xl md:text-4xl font-semibold text-gray-900">
-                        Tailored Concierge Services for{' '}
-                        <span className="begum italic">Your Every Need</span>
-                    </h2>
-                    <p className="mt-4 text-gray-600">
-                        From the everyday to the extraordinary, we handle every detail so
-                        you can focus on what matters most.
-                    </p>
-                    <button
-                        onClick={scrollToForm}
-                        className="mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
-                    >
-                        Get a Quote
-                    </button>
+                {/* ------------------------------Tailored Concierge Services------------------------------ */}
+                <div
+                    className="
+                            w-full 
+                            px-6 
+                            md:px-12 
+                            mb-12 
+                            flex 
+                            flex-col 
+                            md:flex-row 
+                            items-center 
+                            md:items-start 
+                            justify-between 
+                            gap-12
+                        "
+                >
+                    {/* Left side - heading */}
+                    <div className="md:w-5/12 text-left">
+                        <h2 className="text-2xl md:text-4xl font-semibold text-gray-900">
+                            Tailored Concierge Services for{' '}
+                            <span className="begum italic">Your Every Need</span>
+                        </h2>
+                    </div>
+
+                    {/* Right side - paragraph + button */}
+                    <div className="md:w-5/12 text-right">
+                        <p className="mt-4 md:mt-0 text-gray-600">
+                            From the everyday to the extraordinary,<br /> we handle every detail so you can
+                            focus on<br /> what matters most.
+                        </p>
+                        <button
+                            onClick={scrollToForm}
+                            className="mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                        >
+                            Get a Quote
+                        </button>
+                    </div>
                 </div>
 
-                <div className="space-y-6">
-                    {services.map((service, index) => (
-                        <div
-                            key={index}
-                            className="bg-gray-50 p-6 rounded-2xl shadow-sm hover:shadow-md transition"
-                        >
-                            <h3 className="text-lg font-semibold text-gray-900">
-                                {service.title}
-                            </h3>
-                            <p className="text-gray-600 mt-2">{service.description}</p>
 
-                            <div className="flex flex-wrap gap-2 mt-4">
-                                {service.tags.map((tag, idx) => (
-                                    <span
-                                        key={idx}
-                                        className="text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-gray-700 hover:bg-gray-100 transition"
-                                    >
-                                        {tag}
-                                    </span>
+                {/* Grid Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {services.map((service, index) => {
+                        const rowIndex = Math.floor(index / 2); // 2 cards per row
+                        const isRightImage = rowIndex % 2 === 0; // even rows -> image right
+
+                        return (
+                            <div
+                                key={index}
+                                className={`
+          bg-gray-50 
+          rounded-2xl 
+          shadow-sm 
+          hover:shadow-md 
+          transition 
+          overflow-hidden 
+          flex 
+          flex-col 
+          lg:flex-row ${isRightImage ? 'lg:flex-row-reverse' : 'lg:flex-row'}
+        `}
+                            >
+                                {/* Image (only visible on desktop) */}
+                                {service.image && (
+                                    <img
+                                        src={service.image}
+                                        alt={service.title}
+                                        className="hidden lg:block w-40 h-auto object-cover"
+                                    />
+                                )}
+
+                                {/* Text Content */}
+                                <div className="p-6 flex flex-col flex-grow">
+                                    <h3 className="text-lg font-semibold text-gray-900">
+                                        {service.title}
+                                    </h3>
+                                    <p className="text-gray-600 mt-2 flex-grow">{service.description}</p>
+
+                                    <div className="flex flex-wrap gap-2 mt-4">
+                                        {service.tags.map((tag, idx) => (
+                                            <span
+                                                key={idx}
+                                                className="text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-gray-700 hover:bg-gray-100 transition"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <section className="max-w-6xl mx-auto px-6 py-10">
+                    {/* Top full-width heading + text + button */}
+                    <div className="text-center lg:text-center mb-10">
+                        <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">
+                            How It Works to <span className="begum italic">Simplify Your Life</span>
+                        </h2>
+                        <p className="mt-4 text-gray-600 max-w-2xl mx-auto lg:text-center">
+                            We combine precision, discretion, and premium service to bring your
+                            requests to life. Every detail is managed carefully so you can focus
+                            on what truly matters.
+                        </p>
+
+                        <button
+                            onClick={scrollToForm}
+                            className="mt-6 mb-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                        >
+                            Get Membership
+                        </button>
+                    </div>
+
+                    {/* Accordion + Image layout */}
+                    <div className="flex flex-col lg:flex-row items-start gap-10">
+                        {/* Left: Big Image */}
+                        <div className="lg:w-1/2 w-full">
+                            <img
+                                src="/video-thumbnail.png"
+                                alt="Pinch Concierge"
+                                className="w-full max-h-[280px] rounded-xl shadow-md object-cover"
+                            />
+                        </div>
+
+                        {/* Right: Accordion */}
+                        <div className="lg:w-1/2 w-full flex flex-col">
+                            <div className="text-left divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                                {steps.map((step, index) => (
+                                    <div key={index}>
+                                        <button
+                                            onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                                            className="w-full flex justify-between items-center p-5 cursor-pointer text-left"
+                                        >
+                                            <span className="begum text-gray-900 text-lg">{step.title}</span>
+                                            <span className="text-gray-500 text-lg">
+                                                {openIndex === index ? '−' : '+'}
+                                            </span>
+                                        </button>
+
+                                        {openIndex === index && (
+                                            <div className="px-5 pb-5 text-gray-600">{step.description}</div>
+                                        )}
+                                    </div>
                                 ))}
                             </div>
                         </div>
-                    ))}
-                </div>
-            </section>
+                    </div>
+                </section>
 
-            {/* HOW IT WORKS SECTION */}
-            <section className="max-w-2xl mx-auto px-6 py-5 text-center">
-                <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">
-                    How It Works to{' '}
-                    <span className="begum italic">Simplify Your Life</span>
-                </h2>
-                <p className="mt-4 text-gray-600">
-                    We combine precision, discretion, and premium service to bring your
-                    requests to life. Every detail is managed carefully so you can focus
-                    on what truly matters.
-                </p>
-
-                {/* Get Membership Button */}
-                <button
-                    onClick={scrollToForm}
-                    className="mt-6 mb-10 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                {/* ------------------------------Personal concierge Solutions for Individuals & Families------------------------------ */}
+                <div
+                    className="
+                            w-full 
+                            px-6 
+                            md:px-12 
+                            mb-12 
+                            flex 
+                            flex-col 
+                            md:flex-row 
+                            items-center 
+                            md:items-start 
+                            justify-between 
+                            gap-12
+                        "
                 >
-                    Get Membership
-                </button>
+                    {/* Left side - heading */}
+                    <div className="md:w-5/12 text-left">
+                        <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">
+                            Personal concierge Solutions{' '}
+                            <span className="begum italic">Individuals & Families</span>
+                        </h2>
+                    </div>
 
-                {/* Video or Image with Overlay */}
-                <div className="mt-8 relative rounded-xl overflow-hidden shadow-md">
-                    <img
-                        src="/video-thumbnail.png"
-                        alt="Pinch Concierge"
-                        className="w-full object-cover"
-                    />
-                </div>
-
-                {/* Accordion */}
-                <div className="mt-10 text-left divide-y divide-gray-200 border border-gray-200 rounded-lg">
-                    {steps.map((step, index) => (
-                        <div key={index}>
-                            <button
-                                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                className="w-full flex justify-between items-center p-5 cursor-pointer text-left"
-                            >
-                                <span className="begum text-gray-900 text-lg">{step.title}</span>
-                                <span className="text-gray-500 text-lg">
-                                    {openIndex === index ? '−' : '+'}
-                                </span>
-                            </button>
-
-                            {openIndex === index && (
-                                <div className="px-5 pb-5 text-gray-600">
-                                    {step.description}
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* TESTIMONIALS SECTION */}
-            <section
-                className="max-w-3xl mx-auto px-6 py-5 text-center select-none"
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
-            >
-                <h2 className="text-3xl font-serif font-semibold mb-6">
-                    Experiences Shared by Our <em>Valued</em> Members
-                </h2>
-                <p className="text-gray-600 mb-10 max-w-xl mx-auto">
-                    Business leaders, creators and influencers trust us with their homes and personal tasks so they can focus on their work, their passions, and their time together.
-                </p>
-
-                <blockquote className="text-xl italic text-gray-900 mb-4 min-h-[120px]">
-                    “{testimonials[currentSlide].quote}”
-                </blockquote>
-                <p className="text-sm text-gray-500 mb-6">{testimonials[currentSlide].author}</p>
-
-                {/* Dots */}
-                <div className="flex justify-center space-x-3 mb-10">
-                    {testimonials.map((_, idx) => (
+                    {/* Right side - paragraph + button */}
+                    <div className="md:w-5/12 text-right">
+                        <p className="mt-4 md:mt-0 text-gray-600">
+                            From daily errands to exclusive lifestyle servies we<br /> handle the details so you can focus of living better.
+                        </p>
                         <button
-                            key={idx}
-                            onClick={() => setCurrentSlide(idx)}
-                            className={`w-3 h-3 rounded-full ${currentSlide === idx ? 'bg-black' : 'bg-gray-300'
-                                }`}
-                            aria-label={`Go to slide ${idx + 1}`}
+                            onClick={scrollToForm}
+                            className="mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                        >
+                            Get a Quote
+                        </button>
+                    </div>
+                </div>
+
+                <section className="max-w-6xl mx-auto px-6 py-10">
+                    <div className="flex flex-col lg:flex-row items-center gap-8">
+                        {/* Left: Image */}
+                        <div className="lg:w-1/2 w-full">
+                            <img
+                                src="/corporate-concierge.png"
+                                alt="Section Image"
+                                className="w-full max-h-[400px] rounded-xl shadow-md object-cover"
+                            />
+                        </div>
+
+                        {/* Right: Text */}
+                        <div className="lg:w-1/2 w-full flex flex-col justify-center">
+                            <h2 className="text-3xl font-semibold text-gray-900 mb-4">
+                                Your Heading Here
+                            </h2>
+                            <p className="text-gray-600 text-lg">
+                                This is your paragraph text. You can explain your content here in a simple way. It will sit on the right side of the image on desktop and below the image on mobile.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ------------------------------Pinch subscription ------------------------------*/}
+                <div className="flex flex-col lg:flex-row-reverse items-start gap-10">
+                    {/* Right: Big Image */}
+                    <div className="lg:w-1/2 w-full">
+                        <img
+                            src="/subscription.png"
+                            alt="Pinch Concierge"
+                            className="w-full max-h-[280px] rounded-xl shadow-md object-cover"
                         />
-                    ))}
-                </div>
+                    </div>
 
-                {/* Logos */}
-                <div className="flex justify-center items-center space-x-8 mt-10 flex-wrap pl-8">
-                    <img src="/business standard.svg" alt="Business Standard" className="h-12 w-auto" />
-                </div>
-            </section>
+                    {/* left: Accordion */}
+                    <div className="lg:w-1/2 w-full">
+                        <div className="text-left divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                            {steps.map((step, index) => (
+                                <div key={index}>
+                                    <button
+                                        onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                                        className="w-full flex justify-between items-center p-5 cursor-pointer text-left"
+                                    >
+                                        <span className="begum text-gray-900 text-lg">{step.title}</span>
+                                        <span className="text-gray-500 text-lg">
+                                            {openIndex === index ? '−' : '+'}
+                                        </span>
+                                    </button>
 
-            <Footer scrollToForm={scrollToForm} />
+                                    {openIndex === index && (
+                                        <div className="px-5 pb-5 text-gray-600">{step.description}</div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+                {/* ------------------------------founder section ------------------------------ */}
+                <section className="max-w-6xl mx-auto px-6 py-10">
+                    <div className="flex flex-col lg:flex-row items-center gap-8">
+                        {/* Left: Image */}
+                        <div className="lg:w-1/2 w-full">
+                            <img
+                                src="/your-image.png"
+                                alt="Section Image"
+                                className="w-full max-h-[400px] rounded-xl shadow-md object-cover"
+                            />
+                        </div>
+
+                        {/* Right: Text */}
+                        <div className="lg:w-1/2 w-full flex flex-col justify-center">
+                            <h2 className="text-3xl font-semibold text-gray-900 mb-4">
+                                Your Heading Here
+                            </h2>
+                            <p className="text-gray-600 text-lg">
+                                This is your paragraph text. You can explain your content here in a simple way. It will sit on the right side of the image on desktop and below the image on mobile.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ------------------------------ TESTIMONIALS SECTION ------------------------------ */}
+                <section
+                    className="max-w-3xl mx-auto px-6 py-5 text-center select-none"
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
+                >
+                    <h2 className="text-3xl font-serif font-semibold mb-6">
+                        Experiences Shared by Our <em>Valued</em> Members
+                    </h2>
+                    <p className="text-gray-600 mb-10 max-w-xl mx-auto">
+                        Business leaders, creators and influencers trust us with their homes and personal tasks so they can focus on their work, their passions, and their time together.
+                    </p>
+
+                    <blockquote className="text-xl italic text-gray-900 mb-4 min-h-[120px]">
+                        “{testimonials[currentSlide].quote}”
+                    </blockquote>
+                    <p className="text-sm text-gray-500 mb-6">{testimonials[currentSlide].author}</p>
+
+                    {/* Dots */}
+                    <div className="flex justify-center space-x-3 mb-10">
+                        {testimonials.map((_, idx) => (
+                            <button
+                                key={idx}
+                                onClick={() => setCurrentSlide(idx)}
+                                className={`w-3 h-3 rounded-full ${currentSlide === idx ? 'bg-black' : 'bg-gray-300'
+                                    }`}
+                                aria-label={`Go to slide ${idx + 1}`}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Logos */}
+                    <div className="flex justify-center items-center space-x-8 mt-10 flex-wrap pl-8">
+                        <img src="/business standard.svg" alt="Business Standard" className="h-12 w-auto" />
+                    </div>
+                </section>
+
+                {/* --------------For the lives That never stop--------------- */}
+<ScrollableCards />
+
+                <Footer scrollToForm={scrollToForm} />
+            </div>
         </main >
     );
 }
