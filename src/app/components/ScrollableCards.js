@@ -43,7 +43,7 @@ export default function ScrollableCards() {
             {/* Header */}
             <div className="text-center mb-10">
                 <h2 className="text-3xl md:text-4xl font-serif font-semibold">
-                    For the Lives That <em className="italic">Never Stop</em>
+                    For the Lives That <br/> <em className="italic">Never Stop</em>
                 </h2>
                 <p className="mt-2 text-gray-600">
                     No matter your rhythm — we help you move through life with calm, control, and confidence.

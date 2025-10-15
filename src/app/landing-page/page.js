@@ -3,7 +3,10 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SideNavbar from '../components/Sidenavbar';
 import ScrollableCards from '../components/ScrollableCards';
+import FounderNoteSection from '../components/Founder';
+import Plans from '../components/Plans';
 import { useState, useEffect, useRef } from 'react';
+import Carousel from '../components/Carousel';
 
 export default function HomePage() {
     const [name, setName] = useState('');
@@ -13,76 +16,73 @@ export default function HomePage() {
     const [submissionMessage, setSubmissionMessage] = useState('');
     const [isSuccess, setIsSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isExpanded, setIsExpanded] = useState(false);
 
     const services = [
         {
-            title: 'Home Management & Maintenance',
+            title: 'Reservations',
             description:
-                'We take care of every detail, so you can focus on what truly matters.',
+                'Lynn books and confirms it all in a few calm taps.',
             tags: [
-                'Refurbish Kitchen Cabinets',
-                'Manage Home Deliveries',
+                'Restaurant Booking',
+                'Spa Appointment',
                 'Organize Home',
             ],
-            image: '/home-management.png'
+            image: '/reservations.png'
         },
         {
-            title: 'Lifestyle & Personal Assistance',
-            description: 'Everyday lifestyle support to save time and simplify life.',
+            title: 'Travel Assistance',
+            description: 'Lynn plans journeys that flow as smoothly as they begin.',
             tags: [
-                'Book a Chauffeur',
-                'Buy Groceries',
-                'Buy a Coffee Machine',
-                'Schedule Dry Cleaning',
+                'Flight Booking',
+                'Visa Help',
+                'Hotel Reservation',
             ],
-            image: '/lifestyle.png'
-        },
-        {
-            title: 'Events & Celebrations',
-            description:
-                'Planning and executing memorable events and special occasions.',
-            tags: [
-                'Plan a Party',
-                'Curate Party Menu',
-                'Arrange Pet Services',
-                'Decor Assistance',
-            ],
-            image: '/events.png'
-        },
-        {
-            title: 'Travel & Leisure',
-            description:
-                'Complete travel planning and vookiing services.',
-            tags: ['Plan a Trip', 'Book Flights', 'Book Hotels', 'Apply for a Visa'],
             image: '/travel.png'
         },
         {
-            title: 'Health & Wellness',
+            title: 'Errands',
             description:
-                'Personal well-being and health-focues assistance.',
-            tags: ['Recommend Physiotherapist', 'Book yoga Class', 'Source Nutraceutic'],
-            image: '/health.png',
+                'From returns to daily pick-ups, Lynn handles your to-dos with quiet efficiency.',
+            tags: ['Package Returns', 'Package Returns', 'Grocery Delivery'],
+            image: '/errands.png'
         },
         {
-            title: 'Education & Learning',
+            title: 'Home Services',
             description:
-                'Support for personal growth and family learning needs.',
-            tags: ['Find a Tutor'],
-            image: '/education.png'
+                'Lynn arranges trusted professionals for cleaning, repairs, and maintenance to fit your schedule.',
+            tags: ['Home Cleaning', 'Plumbing Repair', 'Electrical Fix'],
+            image: '/errands.png'
         },
         {
-            title: 'Errands & Deliveries',
+            title: 'Vendor Coordination',
             description:
-                'Quick tasks and daily operational errands',
-            tags: ['Pick-up a Package', 'Deliver Gifts'],
-            image: '/enders.png'
+                'Lynn finds, compares, and confirms the best verified vendors, ensuring quality and value every time.',
+            tags: ['Vendor Search', 'Price Comparison', 'Contract Handling'],
+            image: '/vendor.png'
+        },
+
+        {
+            title: 'Gifting',
+            description:
+                'Lynn curates thoughtful gifts and manages every detail from selection to delivery with care.',
+            tags: ['Gift Ideas', 'Corporate Gifting', 'Same-Day Delivery',],
+            image: '/gifting.png'
         },
         {
-            title: 'Home & Lifestyle Curation',
+            title: 'Events',
             description:
-                'Sourcing and recommending products for a refined lifestyle',
-            tags: ['Recommend dinning Tables', 'Buy a Coffee Machine'],
-            image: '/curation.png'
+                'Lynn plans, organizes, and coordinates every detail so your special moments unfold effortlessly.',
+            tags: ['Venue Shortlisting', 'Catering Setup', 'Guest Coordination'],
+            image: '/events.png',
+        },
+
+        {
+            title: 'Follow-ups',
+            description:
+                'Lynn manages confirmations, tracks updates, and handles refunds to keep every detail complete.',
+            tags: ['Refund Tracking', 'Delivery Update', 'Booking Reminder'],
+            image: '/follow.png'
         },
     ];
     const testimonials = [
@@ -105,29 +105,22 @@ export default function HomePage() {
 
     const steps = [
         {
-            title: 'Meet your Lifestyle Manager',
+            title: 'Choose Your Plan',
             description:
-                "Drop in a query and we'll schedule a call to understand your needs. If it feels right, we'll connect you with your Lifestyle Manager to get started.",
+                "Pick the plan that matches your rhythm — Lynn adapts to how you live, not the other way around.",
         },
         {
-            title: 'Hand Over Your To-Dos',
+            title: 'Send a Request',
             description:
                 'Give that long overdue to-do list to your Lifestyle Manager, along with any aspirational tasks you’ve been longing to get to but haven’t quite managed yet. ',
         },
         {
-            title: 'Get A Single Bill',
+            title: 'Lynn Executes',
             description:
                 'A simple subscription model, with all transactions handled on your behalf, consolidating services and purchases into a single clear monthly bill. ',
         },
-        {
-            title: 'Pay Monthly',
-            description:
-                'The subscription fee is prepaid. Any additional expenses are billed on actuals and are managed from your advances, keeping it simple and seamless. ',
-        },
+
     ];
-
-
-
     // Auto-slide every 3 seconds
     useEffect(() => {
         const interval = setInterval(() => {
@@ -224,10 +217,13 @@ export default function HomePage() {
 
     return (
         <main className="min-h-screen bg-white relative">
-            <SideNavbar />
-
+            {/* Hide Navbar on mobile */}
+            <div className="hidden md:block">
+                <SideNavbar />
+            </div>
             {/* Page content shifted to the right to avoid overlapping the sidebar */}
-            <div className="ml-[20vw] w-[80vw]">
+            <div className="w-full md:ml-[20vw] md:w-[80vw] px-[5px] md:px-[1px]">
+
                 <Navbar />
 
                 {/* HERO / FORM SECTION */}
@@ -236,13 +232,13 @@ export default function HomePage() {
                     <div className="flex flex-col items-left gap-10">
                         {/* Heading + Subtext */}
                         <div className="text-left max-w-3xl">
-                            <h1 className="text-xl md:text-5xl font-serif text-gray-900 leading-tight">
-                                Your Personal Concierge<br />
-                                <span className="begum italic">for a Seamless Life</span>
+                            <h1 className="text-xl md:text-4xl font-serif text-gray-900 leading-tight">
+                                The Calm Intelligence<br />behind
+                                <span className="begum italic"> Effortless Living</span>
                             </h1>
 
                             <p className="mt-4 text-gray-600 text-lg">
-                                From luxury travel to everyday errands,<br /> we handle it all with personalized care.
+                                Meet Lynn — your AI-powered digital concierge <br /> that listens, learns, and lightens your life.
                             </p>
                         </div>
 
@@ -256,8 +252,8 @@ export default function HomePage() {
                                 }}
                             >
                                 {/* Form Overlay */}
-                                <div className="absolute top-1/2 right-6 md:right-12 transform -translate-y-1/2 bg-black/35 backdrop-blur-md rounded-2xl p-6 md:p-8 max-w-sm w-full">
-                                    <h2 className="text-white text-lg font-semibold mb-4">Plan Your Experience</h2>
+                                <div className="absolute top-1/2 right-6 md:right-12 left-1/2 transform -translate-y-1/2 -translate-x-1/2 md:translate-x-0 bg-black/35 backdrop-blur-md rounded-2xl p-6 md:p-8 max-w-sm w-full">
+                                    <h2 className="text-white text-sm font-semibold mb-4 text-center md:text-left">Begin Your Conversation with Lynn</h2>
                                     <form onSubmit={handleFormSubmit} className="space-y-3">
                                         <input
                                             type="text"
@@ -303,45 +299,30 @@ export default function HomePage() {
                                             className={`w-full bg-black text-white py-2 rounded-md font-medium transition ${isSubmitting ? 'opacity-60 cursor-not-allowed' : 'hover:bg-gray-800'
                                                 }`}
                                         >
-                                            {isSubmitting ? 'Submitting...' : 'Request Assistance'}
+                                            {isSubmitting ? 'Submitting...' : 'Get Smart Assistance'}
                                         </button>
                                     </form>
                                 </div>
+
                             </div>
                         </div>
 
                     </div>
                 </div>
 
-                {/* ------------------------------Tailored Concierge Services------------------------------ */}
-                <div
-                    className="
-                            w-full 
-                            px-6 
-                            md:px-12 
-                            mb-12 
-                            flex 
-                            flex-col 
-                            md:flex-row 
-                            items-center 
-                            md:items-start 
-                            justify-between 
-                            gap-12
-                        "
-                >
+                {/* ------------------------------What Lynn Takes Care Of------------------------------ */}
+                <div className="max-w-6xl mx-auto px-6 md:px-12 mb-12 flex flex-col md:flex-row items-center md:items-start justify-between gap-12">
                     {/* Left side - heading */}
                     <div className="md:w-5/12 text-left">
-                        <h2 className="text-2xl md:text-4xl font-semibold text-gray-900">
-                            Tailored Concierge Services for{' '}
-                            <span className="begum italic">Your Every Need</span>
+                        <h2 className="text-xl md:text-3xl font-semibold text-gray-900 max-w-xl">
+                            What Lynn Takes Care Of
                         </h2>
                     </div>
 
                     {/* Right side - paragraph + button */}
                     <div className="md:w-5/12 text-right">
                         <p className="mt-4 md:mt-0 text-gray-600">
-                            From the everyday to the extraordinary,<br /> we handle every detail so you can
-                            focus on<br /> what matters most.
+                            From everyday errands to exceptional moments — Lynn<br /> listens, understands, and gets it done gracefully.
                         </p>
                         <button
                             onClick={scrollToForm}
@@ -352,11 +333,10 @@ export default function HomePage() {
                     </div>
                 </div>
 
-
-                {/* Grid Layout */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/*--------------------------- Grid Layout----------------------------- */}
+                <div className="px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-6">
                     {services.map((service, index) => {
-                        const rowIndex = Math.floor(index / 2); // 2 cards per row
+                        const rowIndex = Math.floor(index / 2);
                         const isRightImage = rowIndex % 2 === 0; // even rows -> image right
 
                         return (
@@ -372,6 +352,7 @@ export default function HomePage() {
           flex 
           flex-col 
           lg:flex-row ${isRightImage ? 'lg:flex-row-reverse' : 'lg:flex-row'}
+          ml-[5px]
         `}
                             >
                                 {/* Image (only visible on desktop) */}
@@ -379,32 +360,42 @@ export default function HomePage() {
                                     <img
                                         src={service.image}
                                         alt={service.title}
-                                        className="hidden lg:block w-40 h-auto object-cover"
+                                        className="hidden lg:block w-[251.5px] h-[251.5px] object-cover rounded-xl shadow-sm"
                                     />
                                 )}
 
                                 {/* Text Content */}
-                                <div className="p-6 flex flex-col flex-grow">
-                                    <h3 className="text-lg font-semibold text-gray-900">
+                                <div
+                                    className={`p-4 flex flex-col lg:w-1/2 ${isRightImage ? "mr-2.5" : "ml-2.5"
+                                        }`} // margin left if image left, margin right if image right
+                                >
+                                    <h3 className="text-base font-semibold text-gray-900">
                                         {service.title}
                                     </h3>
                                     <p className="text-gray-600 mt-2 flex-grow">{service.description}</p>
 
-                                    <div className="flex flex-wrap gap-2 mt-4">
-                                        {service.tags.map((tag, idx) => (
-                                            <span
-                                                key={idx}
-                                                className="text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-gray-700 hover:bg-gray-100 transition"
-                                            >
-                                                {tag}
-                                            </span>
-                                        ))}
+                                    {/* Scrollable & Auto-Scrolling Tags */}
+                                    <div className="relative overflow-x-auto whitespace-nowrap mt-4 py-1 scroll-smooth">
+                                        <div className="flex gap-2 w-max animate-scroll-right hover:[animation-play-state:paused]">
+                                            {[...service.tags, ...service.tags].map((tag, idx) => (
+                                                <span
+                                                    key={idx}
+                                                    className="inline-block text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-gray-700 hover:bg-gray-100 transition"
+                                                >
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         );
                     })}
                 </div>
+
+
+
+                {/* -------------------------------How It Works to ------------------------- */}
 
                 <section className="max-w-6xl mx-auto px-6 py-10">
                     {/* Top full-width heading + text + button */}
@@ -427,19 +418,19 @@ export default function HomePage() {
                     </div>
 
                     {/* Accordion + Image layout */}
-                    <div className="flex flex-col lg:flex-row items-start gap-10">
+                    <div className="flex flex-col lg:flex-row items-start gap-10 border border-gray-200 p-4">
                         {/* Left: Big Image */}
-                        <div className="lg:w-1/2 w-full">
+                        <div className="lg:w-1/2 w-full flex justify-center items-center">
                             <img
-                                src="/video-thumbnail.png"
+                                src="/lynn.png"
                                 alt="Pinch Concierge"
-                                className="w-full max-h-[280px] rounded-xl shadow-md object-cover"
+                                className="w-[251.5px] h-[251.5px] object-cover rounded-xl shadow-md"
                             />
                         </div>
 
                         {/* Right: Accordion */}
                         <div className="lg:w-1/2 w-full flex flex-col">
-                            <div className="text-left divide-y divide-gray-200 border border-gray-200 rounded-lg">
+                            <div className="text-left divide-y divide-gray-200 border border-gray-200">
                                 {steps.map((step, index) => (
                                     <div key={index}>
                                         <button
@@ -462,164 +453,65 @@ export default function HomePage() {
                     </div>
                 </section>
 
+
                 {/* ------------------------------Personal concierge Solutions for Individuals & Families------------------------------ */}
-                <div
-                    className="
-                            w-full 
-                            px-6 
-                            md:px-12 
-                            mb-12 
-                            flex 
-                            flex-col 
-                            md:flex-row 
-                            items-center 
-                            md:items-start 
-                            justify-between 
-                            gap-12
-                        "
-                >
-                    {/* Left side - heading */}
-                    <div className="md:w-5/12 text-left">
-                        <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">
-                            Personal concierge Solutions{' '}
-                            <span className="begum italic">Individuals & Families</span>
-                        </h2>
-                    </div>
-
-                    {/* Right side - paragraph + button */}
-                    <div className="md:w-5/12 text-right">
-                        <p className="mt-4 md:mt-0 text-gray-600">
-                            From daily errands to exclusive lifestyle servies we<br /> handle the details so you can focus of living better.
-                        </p>
-                        <button
-                            onClick={scrollToForm}
-                            className="mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
-                        >
-                            Get a Quote
-                        </button>
-                    </div>
-                </div>
-
-                <section className="max-w-6xl mx-auto px-6 py-10">
-                    <div className="flex flex-col lg:flex-row items-center gap-8">
-                        {/* Left: Image */}
-                        <div className="lg:w-1/2 w-full">
-                            <img
-                                src="/corporate-concierge.png"
-                                alt="Section Image"
-                                className="w-full max-h-[400px] rounded-xl shadow-md object-cover"
-                            />
-                        </div>
-
-                        {/* Right: Text */}
-                        <div className="lg:w-1/2 w-full flex flex-col justify-center">
-                            <h2 className="text-3xl font-semibold text-gray-900 mb-4">
-                                Your Heading Here
+                <div className="w-full mb-12">
+                    {/* Outer full-width container for the borders */}
+                    {/* <div className="border-t border-b border-gray-200 w-full"> */}
+                    {/* Inner centered content */}
+                    <div
+                        className="
+                max-w-6xl 
+                mx-auto 
+                flex 
+                flex-col 
+                md:flex-row 
+                justify-between 
+                items-center 
+                md:items-start 
+                gap-12 
+                py-10 
+                px-6 
+                md:px-12
+            "
+                    >
+                        {/* Left side - heading */}
+                        <div className="md:w-5/12 text-left">
+                            <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">
+                                Personal concierge Solutions{" "}
+                                <span className="begum italic">Individuals & Families</span>
                             </h2>
-                            <p className="text-gray-600 text-lg">
-                                This is your paragraph text. You can explain your content here in a simple way. It will sit on the right side of the image on desktop and below the image on mobile.
+                        </div>
+
+                        {/* Right side - paragraph + button */}
+                        <div className="md:w-5/12 text-right">
+                            <p className="mt-4 md:mt-0 text-gray-600">
+                                From daily errands to exclusive lifestyle services we
+                                <br />
+                                handle the details so you can focus on living better.
                             </p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ------------------------------Pinch subscription ------------------------------*/}
-                <div className="flex flex-col lg:flex-row-reverse items-start gap-10">
-                    {/* Right: Big Image */}
-                    <div className="lg:w-1/2 w-full">
-                        <img
-                            src="/subscription.png"
-                            alt="Pinch Concierge"
-                            className="w-full max-h-[280px] rounded-xl shadow-md object-cover"
-                        />
-                    </div>
-
-                    {/* left: Accordion */}
-                    <div className="lg:w-1/2 w-full">
-                        <div className="text-left divide-y divide-gray-200 border border-gray-200 rounded-lg">
-                            {steps.map((step, index) => (
-                                <div key={index}>
-                                    <button
-                                        onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                        className="w-full flex justify-between items-center p-5 cursor-pointer text-left"
-                                    >
-                                        <span className="begum text-gray-900 text-lg">{step.title}</span>
-                                        <span className="text-gray-500 text-lg">
-                                            {openIndex === index ? '−' : '+'}
-                                        </span>
-                                    </button>
-
-                                    {openIndex === index && (
-                                        <div className="px-5 pb-5 text-gray-600">{step.description}</div>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-                {/* ------------------------------founder section ------------------------------ */}
-                <section className="max-w-6xl mx-auto px-6 py-10">
-                    <div className="flex flex-col lg:flex-row items-center gap-8">
-                        {/* Left: Image */}
-                        <div className="lg:w-1/2 w-full">
-                            <img
-                                src="/your-image.png"
-                                alt="Section Image"
-                                className="w-full max-h-[400px] rounded-xl shadow-md object-cover"
-                            />
-                        </div>
-
-                        {/* Right: Text */}
-                        <div className="lg:w-1/2 w-full flex flex-col justify-center">
-                            <h2 className="text-3xl font-semibold text-gray-900 mb-4">
-                                Your Heading Here
-                            </h2>
-                            <p className="text-gray-600 text-lg">
-                                This is your paragraph text. You can explain your content here in a simple way. It will sit on the right side of the image on desktop and below the image on mobile.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ------------------------------ TESTIMONIALS SECTION ------------------------------ */}
-                <section
-                    className="max-w-3xl mx-auto px-6 py-5 text-center select-none"
-                    onTouchStart={handleTouchStart}
-                    onTouchEnd={handleTouchEnd}
-                >
-                    <h2 className="text-3xl font-serif font-semibold mb-6">
-                        Experiences Shared by Our <em>Valued</em> Members
-                    </h2>
-                    <p className="text-gray-600 mb-10 max-w-xl mx-auto">
-                        Business leaders, creators and influencers trust us with their homes and personal tasks so they can focus on their work, their passions, and their time together.
-                    </p>
-
-                    <blockquote className="text-xl italic text-gray-900 mb-4 min-h-[120px]">
-                        “{testimonials[currentSlide].quote}”
-                    </blockquote>
-                    <p className="text-sm text-gray-500 mb-6">{testimonials[currentSlide].author}</p>
-
-                    {/* Dots */}
-                    <div className="flex justify-center space-x-3 mb-10">
-                        {testimonials.map((_, idx) => (
                             <button
-                                key={idx}
-                                onClick={() => setCurrentSlide(idx)}
-                                className={`w-3 h-3 rounded-full ${currentSlide === idx ? 'bg-black' : 'bg-gray-300'
-                                    }`}
-                                aria-label={`Go to slide ${idx + 1}`}
-                            />
-                        ))}
+                                onClick={scrollToForm}
+                                className="mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                            >
+                                Get a Quote
+                            </button>
+                        </div>
                     </div>
+                    {/* </div> */}
+                </div>
 
-                    {/* Logos */}
-                    <div className="flex justify-center items-center space-x-8 mt-10 flex-wrap pl-8">
-                        <img src="/business standard.svg" alt="Business Standard" className="h-12 w-auto" />
-                    </div>
-                </section>
+                {/* ------------------------------founder section ------------------------------ */}
+                <FounderNoteSection />
+
+                {/* ------------------------------Plans section ------------------------------ */}
+                <Plans />
 
                 {/* --------------For the lives That never stop--------------- */}
-<ScrollableCards />
+                {/* <ScrollableCards /> */}
+
+                {/* ------------------------------ Carousel SECTION ------------------------------ */}
+                <Carousel />
 
                 <Footer scrollToForm={scrollToForm} />
             </div>

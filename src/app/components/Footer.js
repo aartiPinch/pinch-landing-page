@@ -5,70 +5,80 @@ import { FaFacebook, FaLinkedin, FaInstagram, FaMedium } from 'react-icons/fa';
 
 const Footer = ({ scrollToForm }) => {
     return (
-        <footer className="bg-white border-t border-gray-100 py-12 px-6 text-sm text-gray-600 text-center">
+        <footer className="bg-white border-t border-gray-300 py-12 px-6 text-sm text-gray-600 text-center">
+
+            {/* Logo */}
             <img
-                src="/logo-pinch.png"
+                src="/lynn.png"
                 alt="Pinch Concierge"
-                className="w-[150px] h-[60px] object-contain mx-auto"
+                className="w-[120px] h-[50px] object-contain mx-auto mb-6 md:mb-8"
             />
-            <div className="max-w-6xl mx-auto text-center">
+
+            <div className="max-w-6xl mx-auto">
                 {/* CTA */}
-                <div className="mb-12">
-                    <h2 className="text-2xl md:text-3xl font-serif text-gray-900">
-                        Experience the Luxury<br />
-                        <span className="italic">of Effortless Living</span>
+                <div className="mb-12 px-4 md:px-0">
+                    <h2 className="text-xl md:text-2xl lg:text-3xl begum text-gray-900">
+                        Let Lynn Handle <br />the Details 
+                        
                     </h2>
-                    <p className="mt-3 max-w-md mx-auto text-gray-600 text-sm">
-                        From daily tasks to life’s biggest moments, let us handle the <br /> details so you can focus on what truly matters.
+
+                    <p className="mt-3 max-w-md mx-auto text-gray-600 text-sm md:text-base">
+                        Choose a plan and experience what calm, <br className="hidden md:inline" />  intelligent living feels like.
                     </p>
                     <button
-                        onClick={() => {
-                            if (scrollToForm) {
-                                scrollToForm();
-                            } else {
-                                console.warn('scrollToForm function not provided!');
-                            }
-                        }}
-                        className="mt-5 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                        onClick={() => scrollToForm && scrollToForm()}
+                        className="mt-5 bg-black text-white px-5 md:px-6 py-2 rounded-full hover:bg-gray-800 transition"
                     >
-                        Request Concierge Assistance
+                        Talk to Lynn
                     </button>
                 </div>
+            </div>
 
-                {/* Footer Links - Always 3 columns */}
-                <div className="grid grid-cols-3 gap-6 justify-center text-sm mb-10 max-w-2xl mx-auto">
-                    <div className="space-y-2">
-                        <a href="https://pinch.co.in/about-us/" className="block hover:text-black transition">About</a>
-                        <a href="https://pinch.co.in/blog/" className="block hover:text-black transition">Blog</a>
-                        <a href="https://pinch.co.in/media-kit/" className="block hover:text-black transition">Media Kit</a>
-                    </div>
-                    <div className="space-y-2">
-                        <a href="https://pinch.co.in/developers/" className="block hover:text-black transition">Developers</a>
-                        <a href="https://pinch.co.in/corporates/" className="block hover:text-black transition">Corporates</a>
-                        <a href="https://pinch.co.in/landlords/" className="block hover:text-black transition">Landlords</a>
-                    </div>
-                    <div className="space-y-2">
-                        <a href="https://pinch.co.in/contact/" className="block hover:text-black transition">Contact</a>
-                        <a href="https://pinch.co.in/careers/" className="block hover:text-black transition">Careers</a>
-                        <a href="#" className="block hover:text-black transition">Support</a>
-                    </div>
+            {/* Full-width border above Footer Links */}
+            <div className="border-t border-gray-300 w-full"></div>
+
+            {/* Footer Links */}
+            <div className="max-w-6xl mx-auto grid grid-cols-3 gap-6 mb-10 mt-6 text-center">
+                <div className="space-y-2 ">
+                    <a href="https://pinch.co.in/about-us/" className="block hover:text-black transition">About</a>
+                    <a href="https://pinch.co.in/blog/" className="block hover:text-black transition">Blog</a>
+                    <a href="https://pinch.co.in/media-kit/" className="block hover:text-black transition">Media Kit</a>
                 </div>
-
-                {/* Social Icons */}
-                <div className="flex justify-center gap-6 mb-8 text-xl text-gray-700">
-                    <a href="https://www.facebook.com/thepinchlife" className="hover:text-black transition"><FaFacebook /></a>
-                    <a href="https://in.linkedin.com/company/livewithpinch" className="hover:text-black transition"><FaLinkedin /></a>
-                    <a href="https://www.instagram.com/pinch.co.in/" className="hover:text-black transition"><FaInstagram /></a>
-                    <a href="https://medium.com/thepinch-life" className="hover:text-black transition"><FaMedium /></a>
+                <div className="space-y-2 ">
+                    <a href="https://pinch.co.in/developers/" className="block hover:text-black transition">Developers</a>
+                    <a href="https://pinch.co.in/corporates/" className="block hover:text-black transition">Corporates</a>
+                    <a href="https://pinch.co.in/landlords/" className="block hover:text-black transition">Landlords</a>
                 </div>
+                <div className="space-y-2">
+                    <a href="https://pinch.co.in/contact/" className="block hover:text-black transition">Contact</a>
+                    <a href="https://pinch.co.in/careers/" className="block hover:text-black transition">Careers</a>
+                    <a href="#" className="block hover:text-black transition">Support</a>
+                </div>
+            </div>
 
-                {/* Footer Bottom */}
-                <div className="border-t border-gray-100 pt-4 text-xs text-gray-500">
-                    <p>2025 © Pinch Lifestyle Services Private Limited</p>
-                    <div className="mt-2 space-x-4">
-                        <a href="#" className="hover:text-black transition">Terms of Service</a>
-                        <a href="#" className="hover:text-black transition">Bookings & Refunds</a>
-                    </div>
+
+            {/* Full-width border above Social Icons */}
+            <div className="border-t border-gray-300 w-full"></div>
+
+            {/* Social Icons */}
+            <div className="max-w-6xl mx-auto flex justify-center gap-6 my-8 text-xl text-gray-700">
+                <a href="https://www.facebook.com/thepinchlife" className="hover:text-black transition"><FaFacebook /></a>
+                <a href="https://in.linkedin.com/company/livewithpinch" className="hover:text-black transition"><FaLinkedin /></a>
+                <a href="https://www.instagram.com/pinch.co.in/" className="hover:text-black transition"><FaInstagram /></a>
+                <a href="https://medium.com/thepinch-life" className="hover:text-black transition"><FaMedium /></a>
+            </div>
+
+            {/* Footer Bottom */}
+            <div className="border-t border-gray-300 pt-4 text-xs text-gray-500 max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between">
+                {/* Left side */}
+                <p className="text-center sm:text-left">
+                    2025 © Pinch Lifestyle Services Private Limited
+                </p>
+
+                {/* Right side */}
+                <div className="mt-2 sm:mt-0 flex flex-col sm:flex-row sm:space-x-4 space-y-1 sm:space-y-0 text-center sm:text-right">
+                    <a href="#" className="hover:text-black transition">Terms of Service</a>
+                    <a href="#" className="hover:text-black transition">Bookings & Refunds</a>
                 </div>
             </div>
         </footer>

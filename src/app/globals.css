@@ -20,11 +20,21 @@
 }
 
 /* === Global Font Usage === */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: 'Begum', serif;
 }
 
-body, p, span, div, button, input {
+body,
+p,
+span,
+div,
+button,
+input {
   font-family: 'NeuzeitGro', sans-serif;
 }
 
@@ -41,7 +51,20 @@ body, p, span, div, button, input {
   background: #ccc;
   border-radius: 3px;
 }
+
 .begum {
   font-family: 'Begum', serif;
   font-weight: 100;
+}
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-right {
+  animation: scroll-right 25s linear infinite;
 }
