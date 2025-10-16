@@ -4,7 +4,6 @@ import Footer from '../components/Footer';
 import SideNavbar from '../components/Sidenavbar';
 import ScrollableCards from '../components/ScrollableCards';
 import FounderNoteSection from '../components/Founder';
-import Plans from '../components/Plans';
 import { useState, useEffect, useRef } from 'react';
 import Carousel from '../components/Carousel';
 
@@ -20,69 +19,69 @@ export default function HomePage() {
 
     const services = [
         {
-            title: 'Reservations',
+            title: 'Home Management & Maintenance',
             description:
-                'Lynn books and confirms it all in a few calm taps.',
+                'We take care of every detail, so you can focus on what truly matters.',
             tags: [
                 'Restaurant Booking',
                 'Spa Appointment',
                 'Organize Home',
             ],
-            image: '/reservations.png'
+            image: '/home1.png'
         },
         {
-            title: 'Travel Assistance',
-            description: 'Lynn plans journeys that flow as smoothly as they begin.',
+            title: 'Lifestyle & Personal Assistance',
+            description: 'Everyday lifestyle support to save time and simplify life.',
             tags: [
                 'Flight Booking',
                 'Visa Help',
                 'Hotel Reservation',
             ],
-            image: '/travel.png'
+            image: '/lifestyle.png'
         },
         {
-            title: 'Errands',
+            title: 'Events & Celebrations',
             description:
                 'From returns to daily pick-ups, Lynn handles your to-dos with quiet efficiency.',
             tags: ['Package Returns', 'Package Returns', 'Grocery Delivery'],
-            image: '/errands.png'
+            image: '/events1.png'
         },
         {
-            title: 'Home Services',
+            title: 'Travel & Leisure',
             description:
                 'Lynn arranges trusted professionals for cleaning, repairs, and maintenance to fit your schedule.',
             tags: ['Home Cleaning', 'Plumbing Repair', 'Electrical Fix'],
-            image: '/errands.png'
+            image: '/travel.png'
         },
         {
-            title: 'Vendor Coordination',
+            title: 'Health & Wellness',
             description:
                 'Lynn finds, compares, and confirms the best verified vendors, ensuring quality and value every time.',
             tags: ['Vendor Search', 'Price Comparison', 'Contract Handling'],
-            image: '/vendor.png'
+            image: '/health.png'
         },
 
         {
-            title: 'Gifting',
+            title: 'Education & Learning',
             description:
                 'Lynn curates thoughtful gifts and manages every detail from selection to delivery with care.',
             tags: ['Gift Ideas', 'Corporate Gifting', 'Same-Day Delivery',],
-            image: '/gifting.png'
+            image: '/education.png'
         },
         {
-            title: 'Events',
+            title: 'Errands & Deliveries',
             description:
                 'Lynn plans, organizes, and coordinates every detail so your special moments unfold effortlessly.',
             tags: ['Venue Shortlisting', 'Catering Setup', 'Guest Coordination'],
-            image: '/events.png',
+            image: '/errands.png',
         },
 
         {
-            title: 'Follow-ups',
+            title: 'Home & Lifestyle Curation',
             description:
                 'Lynn manages confirmations, tracks updates, and handles refunds to keep every detail complete.',
             tags: ['Refund Tracking', 'Delivery Update', 'Booking Reminder'],
-            image: '/follow.png'
+            image: '/homecuration.png'
         },
     ];
     const testimonials = [
@@ -105,19 +104,24 @@ export default function HomePage() {
 
     const steps = [
         {
-            title: 'Choose Your Plan',
+            title: 'Meet your Lifestyle Manager',
             description:
-                "Pick the plan that matches your rhythm — Lynn adapts to how you live, not the other way around.",
+                "Drop in a query and we’ll schedule a call to understand your needs. If it feels right, we’ll connect you with your Lifestyle Manager to get started.",
         },
         {
-            title: 'Send a Request',
+            title: 'Hand Over Your To-Dos',
             description:
                 'Give that long overdue to-do list to your Lifestyle Manager, along with any aspirational tasks you’ve been longing to get to but haven’t quite managed yet. ',
         },
         {
-            title: 'Lynn Executes',
+            title: 'Get A Single Bill',
             description:
                 'A simple subscription model, with all transactions handled on your behalf, consolidating services and purchases into a single clear monthly bill. ',
+        },
+        {
+            title: 'Pay Monthly',
+            description:
+                'The subscription fee is prepaid. Any additional expenses are billed on actuals and are managed from your advances, keeping it simple and seamless.',
         },
 
     ];
@@ -237,12 +241,10 @@ export default function HomePage() {
                                 <span className="begum italic"> Effortless Living</span>
                             </h1>
 
-                            <p className="mt-4 text-gray-600 text-lg">
+                            <p className="font-neue-color">
                                 Meet Lynn — your AI-powered digital concierge <br /> that listens, learns, and lightens your life.
                             </p>
                         </div>
-
-
 
                         <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl">
                             <div
@@ -253,7 +255,9 @@ export default function HomePage() {
                             >
                                 {/* Form Overlay */}
                                 <div className="absolute top-1/2 right-6 md:right-12 left-1/2 transform -translate-y-1/2 -translate-x-1/2 md:translate-x-0 bg-black/35 backdrop-blur-md rounded-2xl p-6 md:p-8 max-w-sm w-full">
-                                    <h2 className="text-white text-sm font-semibold mb-4 text-center md:text-left">Begin Your Conversation with Lynn</h2>
+                                    <h2 className="font-neue-only text-white text-sm font-semibold mb-4 text-center md:text-left tracking-[0.1em]">
+                                        Begin Your Conversation with Lynn
+                                    </h2>
                                     <form onSubmit={handleFormSubmit} className="space-y-3">
                                         <input
                                             type="text"
@@ -263,7 +267,7 @@ export default function HomePage() {
                                                 const input = e.target.value;
                                                 if (/^[a-zA-Z\s]*$/.test(input)) setName(input);
                                             }}
-                                            className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
+                                            className="font-neue-only w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             required
                                         />
                                         <input
@@ -271,7 +275,7 @@ export default function HomePage() {
                                             placeholder="Email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
+                                            className="font-neue-only w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             required
                                         />
                                         <input
@@ -282,21 +286,21 @@ export default function HomePage() {
                                                 const input = e.target.value;
                                                 if (/^\d{0,10}$/.test(input)) setPhone(input);
                                             }}
-                                            className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
+                                            className="font-neue-only w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             required
                                         />
                                         <textarea
                                             placeholder="Tell us what you need help with..."
                                             value={message}
                                             onChange={(e) => setMessage(e.target.value)}
-                                            className="w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
+                                            className="font-neue-only w-full rounded-md p-3 bg-white/80 placeholder-gray-600 focus:outline-none"
                                             rows="3"
                                             required
                                         />
                                         <button
                                             type="submit"
                                             disabled={isSubmitting}
-                                            className={`w-full bg-black text-white py-2 rounded-md font-medium transition ${isSubmitting ? 'opacity-60 cursor-not-allowed' : 'hover:bg-gray-800'
+                                            className={`font-neue-only w-full bg-black text-white py-2 rounded-md font-medium transition ${isSubmitting ? 'opacity-60 cursor-not-allowed' : 'hover:bg-gray-800'
                                                 }`}
                                         >
                                             {isSubmitting ? 'Submitting...' : 'Get Smart Assistance'}
@@ -321,7 +325,7 @@ export default function HomePage() {
 
                     {/* Right side - paragraph + button */}
                     <div className="md:w-5/12 text-right">
-                        <p className="mt-4 md:mt-0 text-gray-600">
+                        <p className="font-neue-color">
                             From everyday errands to exceptional moments — Lynn<br /> listens, understands, and gets it done gracefully.
                         </p>
                         <button
@@ -360,7 +364,7 @@ export default function HomePage() {
                                     <img
                                         src={service.image}
                                         alt={service.title}
-                                        className="hidden lg:block w-[251.5px] h-[251.5px] object-cover rounded-xl shadow-sm"
+                                        className=" hidden lg:block w-[251.5px] h-[251.5px] object-cover rounded-xl shadow-sm"
                                     />
                                 )}
 
@@ -372,21 +376,22 @@ export default function HomePage() {
                                     <h3 className="text-base font-semibold text-gray-900">
                                         {service.title}
                                     </h3>
-                                    <p className="text-gray-600 mt-2 flex-grow">{service.description}</p>
+                                    <p className="font-neue-only text-gray-600 mt-2 flex-grow">{service.description}</p>
 
                                     {/* Scrollable & Auto-Scrolling Tags */}
-                                    <div className="relative overflow-x-auto whitespace-nowrap mt-4 py-1 scroll-smooth">
+                                    <div className="relative overflow-x-auto whitespace-nowrap mt-4 py-1 scroll-smooth scrollbar-thin">
                                         <div className="flex gap-2 w-max animate-scroll-right hover:[animation-play-state:paused]">
                                             {[...service.tags, ...service.tags].map((tag, idx) => (
                                                 <span
                                                     key={idx}
-                                                    className="inline-block text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-gray-700 hover:bg-gray-100 transition"
+                                                    className="font-neue-only inline-block text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-gray-700 hover:bg-gray-100 transition"
                                                 >
                                                     {tag}
                                                 </span>
                                             ))}
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
                         );
@@ -403,11 +408,14 @@ export default function HomePage() {
                         <h2 className="text-3xl md:text-4xl font-semibold text-gray-900">
                             How It Works to <span className="begum italic">Simplify Your Life</span>
                         </h2>
-                        <p className="mt-4 text-gray-600 max-w-2xl mx-auto lg:text-center">
+                        <p className="  font-neue-only mt-4 text-gray-600 max-w-2xl mx-auto lg:text-center">
                             We combine precision, discretion, and premium service to bring your
                             requests to life. Every detail is managed carefully so you can focus
                             on what truly matters.
                         </p>
+
+
+
 
                         <button
                             onClick={scrollToForm}
@@ -421,11 +429,16 @@ export default function HomePage() {
                     <div className="flex flex-col lg:flex-row items-start gap-10 border border-gray-200 p-4">
                         {/* Left: Big Image */}
                         <div className="lg:w-1/2 w-full flex justify-center items-center">
-                            <img
-                                src="/lynn.png"
-                                alt="Pinch Concierge"
-                                className="w-[251.5px] h-[251.5px] object-cover rounded-xl shadow-md"
-                            />
+                            <video
+                                className="w-full h-[250px] sm:h-[200px] md:h-[400px] lg:h-[500px] object-cover rounded-xl shadow-md"
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                            >
+                                <source src="/lm.mp4" type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
                         </div>
 
                         {/* Right: Accordion */}
@@ -485,14 +498,14 @@ export default function HomePage() {
 
                         {/* Right side - paragraph + button */}
                         <div className="md:w-5/12 text-right">
-                            <p className="mt-4 md:mt-0 text-gray-600">
+                            <p className="font-neue-color mt-4 md:mt-0 text-gray-600">
                                 From daily errands to exclusive lifestyle services we
                                 <br />
                                 handle the details so you can focus on living better.
                             </p>
                             <button
                                 onClick={scrollToForm}
-                                className="mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
+                                className="font-neue-only mt-6 bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition"
                             >
                                 Get a Quote
                             </button>
@@ -504,11 +517,8 @@ export default function HomePage() {
                 {/* ------------------------------founder section ------------------------------ */}
                 <FounderNoteSection />
 
-                {/* ------------------------------Plans section ------------------------------ */}
-                <Plans />
-
                 {/* --------------For the lives That never stop--------------- */}
-                {/* <ScrollableCards /> */}
+                <ScrollableCards />
 
                 {/* ------------------------------ Carousel SECTION ------------------------------ */}
                 <Carousel />

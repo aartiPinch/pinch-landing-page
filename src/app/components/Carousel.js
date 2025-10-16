@@ -13,12 +13,17 @@ const testimonials = [
         author: "NRI from Singapore",
     },
     {
-        text: "Pinch made my relocation seamless and stress-free — every detail was handled professionally.",
-        author: "Tech Professional from Dubai",
+        text: "I travel 15 days a month, and coming back to a home that’s in order is the comfort I can’t put a price on.",
+        author: "CXO, Gurgaon",
     },
     {
-        text: "Their concierge service is exceptional — I can finally focus on my work while they manage everything back home.",
-        author: "Entrepreneur from London",
+        text: "From groceries to travel to birthday planning, everything is done by my Lifestyle Manager. I just show up for the moments that matter.",
+        author: "Public Figure, Delhi",
+    },
+
+    {
+        text: "Managing two homes while running a business felt impossible. Kudos to my Lifestyle Manager at Pinch, my personal to-dos now simply get done.",
+        author: "Consultant, Bangalore & Pune",
     },
 ];
 
@@ -40,16 +45,16 @@ const Carousel = () => {
                     Experiences Shared by <br />
                     Our <em>Valued</em> Members
                 </h2>
-                <p className="text-gray-600 max-w-2xl mx-auto">
+                <p className="font-neue-color text-gray-600 max-w-2xl mx-auto">
                     Business leaders, creators and influencers trust us with their homes and personal tasks so they can focus on their work, their passions, and their time together.
                 </p>
             </div>
 
-            {/* Desktop: logos left, testimonial right */}
-            <div className="flex flex-col lg:flex-row items-start lg:items-top justify-between gap-10 border border-gray-200 p-6">
-                {/* Left Section — Heading + Logos */}
+            {/* Main section */}
+            <div className="flex flex-col lg:flex-row items-start justify-between gap-10 border border-gray-200 p-6">
+                {/* Left Section */}
                 <div className="flex flex-col justify-start lg:w-1/2">
-                    <p className="text-gray-500 text-sm tracking-widest mb-4 text-center lg:text-left mt-0">
+                    <p className="font-neue-color text-gray-500 text-sm tracking-widest mb-4 text-center lg:text-left">
                         ALSO FEATURED IN
                     </p>
 
@@ -58,31 +63,30 @@ const Carousel = () => {
                             <img key={index} src={logo.src} alt={logo.alt} className="h-12 w-auto" />
                         ))}
                     </div>
-               
+                </div>
 
-            </div>
+                {/* Right Section — Scrollable Testimonials */}
+                <div className="lg:w-1/2 text-center lg:text-left lg:border-l lg:border-gray-200 lg:pl-6 max-h-[250px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
+                    <blockquote className="font-neue-only text-xl text-gray-600 mb-4 min-h-[120px] transition duration-500">
+                        {testimonials[current].text}
+                    </blockquote>
+                    <p className="font-neue-color text-sm text-gray-500 mb-6">{testimonials[current].author}</p>
 
-            {/* Right Section — Testimonial Carousel */}
-            <div className="lg:w-1/2 text-center lg:text-left lg:border-l lg:border-gray-200 lg:pl-6">
-                <blockquote className="text-2xl text-gray-600 mb-4 min-h-[120px] transition duration-500">
-                    {testimonials[current].text}
-                </blockquote>
-                <p className="text-sm text-gray-500 mb-6">{testimonials[current].author}</p>
-
-                {/* Carousel dots */}
-                <div className="flex justify-center lg:justify-start space-x-3">
-                    {testimonials.map((_, index) => (
-                        <button
-                            key={index}
-                            className={`w-3 h-3 rounded-full transition ${index === current ? 'bg-black' : 'bg-gray-300'
-                                }`}
-                            onClick={() => setCurrent(index)}
-                        />
-                    ))}
+                    {/* Carousel dots */}
+                    <div className="flex justify-center lg:justify-start space-x-3">
+                        {testimonials.map((_, index) => (
+                            <button
+                                key={index}
+                                className={`w-3 h-3 rounded-full transition ${index === current ? 'bg-black' : 'bg-gray-300'
+                                    }`}
+                                onClick={() => setCurrent(index)}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
-        </div>
-        </section >
+        </section>
+
     );
 };
 

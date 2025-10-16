@@ -4,22 +4,22 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
 
 const cardsData = [
     {
-        img: "/c.png",
+        img: "/1.png",
         title: "Entrepreneurs & Founders",
         desc: "Focus on building the future, we'll handle everything else that slows you down.",
     },
     {
-        img: "/b.png",
+        img: "/1.png",
         title: "Doctors, Lawyers, Executives",
         desc: "Long hours, longer to-do lists — we make sure your personal life runs as efficiently as your workday.",
     },
     {
-        img: "/a.png",
+        img: "/1.png",
         title: "Creators & Public Figures",
         desc: "From scheduling shoots to managing deliveries, we make your behind-the-scenes effortless.",
     },
     {
-        img: "/b.png",
+        img: "/1.png",
         title: "Doctors, Lawyers, Executives",
         desc: "Long hours, longer to-do lists — we make sure your personal life runs as efficiently as your workday.",
     },
@@ -45,7 +45,7 @@ export default function ScrollableCards() {
                 <h2 className="text-3xl md:text-4xl font-serif font-semibold">
                     For the Lives That <br/> <em className="italic">Never Stop</em>
                 </h2>
-                <p className="mt-2 text-gray-600">
+                <p className="font-neue-color mt-2 text-gray-600">
                     No matter your rhythm — we help you move through life with calm, control, and confidence.
                 </p>
             </div>

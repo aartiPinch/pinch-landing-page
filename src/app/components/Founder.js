@@ -94,7 +94,7 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                         <h2 className="text-lg font-semibold text-gray-900 mb-4">
                             <span className="begum italic">Well-being</span> At Home & Work
                         </h2>
-                        <p className="text-gray-600 text-base space-y-4">
+                        <p className="font-neue-color text-gray-600 text-base space-y-4">
                             Modern life moves fast — Lynn helps you slow it down.
                             She understands how hard it can be to juggle home, work, and everything in between. That’s why she listens, learns, and handles life’s endless details with quiet precision.<br/>
                             From arranging home services to booking wellness sessions, coordinating errands, and planning experiences, Lynn ensures your days stay balanced and your routines flow smoothly.<br/>
@@ -105,7 +105,7 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                 </div>
 
                 {/* ---------------- Pinch Subscription ---------------- */}
-                <div className="flex flex-col lg:flex-row-reverse items-start gap-10 border-b border-gray-200 pb-10">
+                <div className=" flex flex-col lg:flex-row-reverse items-start gap-10 border-b border-gray-200 pb-10">
                     <div className="lg:w-1/2 w-full">
                         <img
                             src="/subscription.png"
@@ -115,7 +115,7 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                     </div>
 
                     <div className="lg:w-1/2 w-full">
-                        <div className="text-left divide-y divide-gray-200">
+                        <div className=" text-left divide-y divide-gray-200">
                             {pinchSubscription.map((step, index) => (
                                 <div key={index}>
                                     <button
@@ -129,7 +129,7 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                                     </button>
 
                                     {openIndex === index && (
-                                        <div className="px-5 pb-5 text-gray-600">{step.description}</div>
+                                        <div className="font-neue-color px-5 pb-5 text-gray-600">{step.description}</div>
                                     )}
                                 </div>
                             ))}
@@ -137,7 +137,6 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                     </div>
                 </div>
 
-                {/* ---------------- Founder Note ---------------- */}
                 {/* ---------------- Founder Note ---------------- */}
                 <div className="flex flex-col lg:flex-row gap-8">
                     {/* Left: Image */}
@@ -157,9 +156,9 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                         </h2>
 
                         {/* Text with Read more */}
-                        <p className="text-gray-600 text-l space-y-2 whitespace-pre-line leading-snug">
+                        <p className="font-neue-color text-gray-600 text-l space-y-2 whitespace-pre-line leading-snug">
                             {shortText}
-                            <span className="inline">
+                            <span className="font-neue-color inline">
                                 {isExpanded && remainingText}
                                 <button
                                     onClick={() => setIsExpanded(!isExpanded)}
@@ -174,11 +173,10 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                         {/* Always visible signature aligned with image height */}
                         <div className="mt-auto pt-4">
                             <p className="text-gray-900 begum italic text-lg">– Nitin</p>
-                            <p className="text-gray-600 text-sm">Founder of Pinch</p>
+                            <p className="font-neue-color text-gray-600 text-sm">Founder of Pinch</p>
                         </div>
                     </div>
                 </div>
-
 
             </div>
         </section>

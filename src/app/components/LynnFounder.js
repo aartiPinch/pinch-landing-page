@@ -26,10 +26,10 @@ export default function FounderNoteSection() {
 
 If there’s one truth I’ve learned, it’s that our most precious currency isn’t money, it’s time. Yet so often, we spend it on things that don’t really need us. Booking a service, chasing a vendor, figuring out logistics, or tackling that endless list of errands, it feels harmless to do them ourselves. But each of these interruptions steals from our rhythm. They look small, but they accumulate.
  
-Scientists have a name for this: micro-stress. Tiny, repeated strains that push our body into a constant state of low-grade alertness. Over weeks and months, micro-stress builds into something measurable, what’s called an allostatic load. And it’s this sustained load that’s now known to contribute to lifestyle diseases: hypertension, diabetes, anxiety, even heart conditions. In other
+Scientists have a name for this: micro-stress. Tiny, repeated strains that push our body into a constant state of low-grade alertness. Over weeks and months, micro-stress builds into something measurable, what’s called an allostatic load. And it’s this sustained load that’s now known to contribute to lifestyle diseases: hypertension, diabetes, anxiety, even heart conditions. 
 `;
 
-    const remainingText = ` words In other words, those “five-minute tasks” are not just costing us time; they are quietly costing us health.
+    const remainingText = `  In other words, those “five-minute tasks” are not just costing us time; they are quietly costing us health.
  
 That’s why Pinch exists. Not as a luxury, but as leverage. To lower the noise. To give you back bandwidth. To help you reclaim time for the big conversations, the meaningful work, and the people who matter most. Sometimes, it’s as simple as an extra hour for dinner with family, or for yourself, to rest, to reset, to breathe.
  
@@ -71,24 +71,23 @@ Because in the end, our best ideas, our best work, and our best moments rarely c
                         A Note from our <span className="begum italic">founder</span>
                     </h2>
 
-
-                   <p className="text-gray-600 text-[14px] font-medium leading-[24px] tracking-[0.4px] whitespace-pre-line">
-    {shortText}
-    <span className="inline">
-        {isExpanded && remainingText}
-        <button
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="ml-1 font-medium hover:underline"
-            style={{ color: '#B24000' }}
-        >
-            {isExpanded ? 'Read less' : '...Read more'}
-        </button>
-    </span>
-</p>
+                    <p className="font-neue-color whitespace-pre-line">
+                        {shortText}
+                        <span className="font-neue-color whitespace-pre-line">
+                            {isExpanded && remainingText}
+                            <button
+                                onClick={() => setIsExpanded(!isExpanded)}
+                                className="ml-1 font-medium hover:underline"
+                                style={{ color: '#B24000' }}
+                            >
+                                {isExpanded ? 'Read less' : '...Read more'}
+                            </button>
+                        </span>
+                    </p>
 
                     <div className="mt-auto pt-4">
                         <p className="text-gray-900 begum italic text-lg">– Nitin</p>
-                        <p className="text-gray-600 text-sm">Founder of Pinch</p>
+                        <p className="font-neue-color">Founder</p>
                     </div>
                 </div>
             </div>

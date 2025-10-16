@@ -67,7 +67,7 @@ export default function LynnCarousel() {
     }, [currentIndex]);
 
     return (
-        <div className="relative w-full overflow-hidden py-6">
+        <div id="services" className="relative w-full overflow-hidden py-6">
             <div
                 ref={carouselRef}
                 className={`flex ${isMobile ? '' : 'gap-4'} transition-transform duration-500`}
@@ -83,12 +83,11 @@ export default function LynnCarousel() {
                         </div>
 
                         {/* Label */}
-                        <div className="absolute bottom-2 left-2 right-2 bg-white/50 backdrop-blur-sm p-2 rounded">
-                            <p className="text-white text-sm font-semibold text-center tracking-[0.8px]">
+                        <div className="absolute bottom-2 left-2 right-2 bg-[#FFAD4A]/20 backdrop-blur-sm p-2 rounded">
+                            <p className="text-white font-semibold text-center tracking-[0.8px] font-neue-only" style={{ fontSize: '16px' }}>
                                 {item.label}
                             </p>
                         </div>
-
                     </div>
                 ))}
             </div>
@@ -96,16 +95,18 @@ export default function LynnCarousel() {
             {/* Navigation buttons */}
             <button
                 onClick={handlePrev}
-                className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-black text-white p-2 rounded-full hover:bg-gray-800 transition"
+                className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white/20 backdrop-blur-md text-white text-xl p-2 rounded-full transition hover:bg-white/30"
             >
                 ‹
             </button>
             <button
                 onClick={handleNext}
-                className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-black text-white p-2 rounded-full hover:bg-gray-800 transition"
+                className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white/20 backdrop-blur-md text-white text-xl p-2 rounded-full transition hover:bg-white/30"
             >
                 ›
             </button>
+
+
         </div>
     );
 }

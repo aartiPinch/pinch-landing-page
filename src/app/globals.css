@@ -19,6 +19,13 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Neue Haas Grotesk Display Pro';
+  src: url('/fonts/NHaasGroteskDSPro-55Rg.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
 /* === Global Font Usage === */
 h1,
 h2,
@@ -56,10 +63,12 @@ input {
   font-family: 'Begum', serif;
   font-weight: 100;
 }
+
 @keyframes scroll-right {
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0);
   }
@@ -67,4 +76,85 @@ input {
 
 .animate-scroll-right {
   animation: scroll-right 25s linear infinite;
+}
+
+/* Global H1 Styling */
+/* === Custom H1 Styling === */
+.h1-custom {
+  font-family: 'Begum', serif;
+  /* your font */
+  font-weight: 450;
+  /* semibold-ish */
+  font-size: 40px;
+  /* current size */
+  line-height: 56px;
+  /* as in your JSX */
+  letter-spacing: -1%;
+  /* tracking */
+  color: #111827;
+  /* same as text-gray-900 */
+}
+
+/* === Custom Italic Styling === */
+.h1-italic {
+  font-family: 'Begum', serif;
+  /* your italic font */
+  font-style: italic;
+  /* ensures italic */
+  font-weight: 600;
+  /* semibold */
+  font-size: 40px;
+  /* same as h1 for consistency */
+  line-height: 56px;
+  letter-spacing: -1%;
+  color: #111827;
+  /* same as text-gray-900 */
+}
+
+/* Neue Haas Grotesk Display Pro for paragraphs */
+/* Paragraph font with all styles included */
+.p-neue {
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  /* "55 Roman" translated to normal */
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  color: #4B5563;
+  /* text-gray-600 */
+  height: 48px;
+  transform: rotate(0deg);
+  opacity: 1;
+  /* margin-top: 16px; */
+  /* optional, remove if you don't want extra spacing */
+  /* max-width: 440px; */
+  /* optional, commented out */
+}
+
+.font-neue-only {
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+  }
+
+.font-neue-color {
+  font-family: 'Neue Haas Grotesk Display Pro', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  /* "55 Roman" translated to normal */
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  color: #4B5563;
+}
+
+  /* Custom thin scrollbar for horizontal sections */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px; /* reduce scrollbar height */
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #a3a3a3; /* gray thumb */
+  border-radius: 10px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background-color: #f3f3f3;
 }

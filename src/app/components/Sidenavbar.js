@@ -12,15 +12,15 @@ export default function SideNavbar() {
       <Link href="#services" className="text-gray-900 hover:text-gray-500">
         Services
       </Link>
-      <Link href="#contact" className="text-gray-900 hover:text-gray-500">
+      <Link href="#works" className="text-gray-900 hover:text-gray-500">
         How it works
       </Link>
-      <Link href="#contact" className="text-gray-900 hover:text-gray-500">
+      {/* <Link href="#contact" className="text-gray-900 hover:text-gray-500">
         Personal
       </Link>
       <Link href="#contact" className="text-gray-900 hover:text-gray-500">
         Testimonials
-      </Link>
+      </Link> */}
     </nav>
   );
 }
