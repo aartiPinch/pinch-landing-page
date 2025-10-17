@@ -96,7 +96,7 @@ export default function Lynn() {
                     </h1>
 
                     <p className="p-neue">
-                        From luxury travel to everyday errands,<br /> we handle it all with personalized care.                    </p>
+                        Meet Lynn — your AI-powered digital concierge <br />that listens, learns, and lightens your life. </p>
                 </div>
 
 
@@ -109,7 +109,7 @@ export default function Lynn() {
                             autoPlay
                             loop
                             muted
-                            controls
+                            // controls
                             playsInline
                         >
                             <source src="/hero-desktop.mp4" type="video/mp4" />
@@ -157,7 +157,7 @@ export default function Lynn() {
                                 autoPlay
                                 loop
                                 muted
-                                controls
+                                // controls
                                 playsInline
                             >
                                 <source src="/hero-mobile.mp4" type="video/mp4" />
@@ -231,16 +231,37 @@ export default function Lynn() {
                         </div>
                     </div>
 
-                    {/* Row 2: Button (independent) */}
-                    <div className="flex justify-start md:justify-end mt-2 md:mt-4 w-full">
+                    {/* <div className="w-full mt-10 px-[10px] flex justify-center sm:justify-end">
                         <a
                             href="https://api.whatsapp.com/send/?phone=918377002520&text=Hi+Lynn&type=phone_number&app_absent=0"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full sm:w-auto"
                         >
-                            <button className="bg-black text-white px-6 py-3 rounded-[15px] hover:bg-gray-800 transition w-full md:w-auto font-bold">
+                            <button
+                                className="bg-black text-white py-[11px] sm:py-3 rounded-[15px] hover:bg-gray-800 transition font-bold w-full sm:w-auto"
+                                style={{ width: '100%', maxWidth: '100%', minWidth: '200px', margin: '1 10px' }}
+
+                            >
                                 Request Assistance
+                            </button>
+                        </a>
+                    </div> */}
+                    <div className="flex justify-center sm:justify-end mb-[30px] px-4 sm:px-0" style={{ marginTop: '12px' }}>
+                        <a
+                            href="https://api.whatsapp.com/send/?phone=918377002520&text=Hi+Lynn&type=phone_number&app_absent=0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full sm:w-auto"
+                        >
+                            <button
+                                className="bg-[#0D0D0D] py-[14px] rounded-[12px] hover:bg-[#1a1a1a] transition w-full sm:w-auto"
+                                style={{ minWidth: '200px' }}
+                            >
+                                <span className="flex items-center justify-center text-[18px] sm:text-[16px] leading-[20px] tracking-[0.2px] font-bold">
+                                    <span className="text-white font-bold">Request Assistance</span>
+
+                                </span>
                             </button>
                         </a>
                     </div>
@@ -267,7 +288,7 @@ export default function Lynn() {
                                 loop
                                 muted
                                 playsInline
-                                controls
+                            // controls
                             >
                                 <source src="/life1.mp4" type="video/mp4" />
                                 Your browser does not support the video tag.
@@ -323,17 +344,26 @@ export default function Lynn() {
                     </div>
 
                     {/* Row 2: Button (independent) */}
-                    <div className="flex justify-start md:justify-end mt-8 md:mt-6 w-full">
+                    <div className="flex justify-center sm:justify-end mt-[35px] mb-[30px] px-4 sm:px-0">
                         <a
                             href="https://api.whatsapp.com/send/?phone=918377002520&text=Hi+Lynn&type=phone_number&app_absent=0"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full sm:w-auto"
                         >
-                            <button className="bg-black text-white px-6 py-3 rounded-[15px] hover:bg-gray-800 transition w-full md:w-auto font-bold">
-                                Request Assistance
-                            </button></a>
+                            <button
+                                className="bg-[#0D0D0D] py-[14px] rounded-[12px] hover:bg-[#1a1a1a] transition w-full sm:w-auto"
+                                style={{ minWidth: '200px' }}
+                            >
+                                <span className="flex items-center justify-center text-[18px] sm:text-[16px] leading-[20px] tracking-[0.2px] font-bold">
+                                    <span className="text-white font-bold">Request Assistance</span>
+
+                                </span>
+                            </button>
+                        </a>
                     </div>
+
+
 
                 </div>
                 {/* Founder Section */}

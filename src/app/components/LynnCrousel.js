@@ -83,10 +83,9 @@ export default function LynnCarousel() {
                         </div>
 
                         {/* Label */}
-                        <div className="absolute bottom-2 left-2 right-2 bg-[#FFAD4A]/20 backdrop-blur-sm p-2 rounded">
-                            <p className="text-white font-semibold text-center tracking-[0.8px] font-neue-only" style={{ fontSize: '16px' }}>
-                                {item.label}
-                            </p>
+                        <div className="absolute bottom-2 left-2 right-2 bg-[#FFAD4A]/20 backdrop-blur-sm p-2 rounded-xl">                            <p className="text-white font-semibold text-center tracking-[0.8px] font-neue-only" style={{ fontSize: '16px' }}>
+                            {item.label}
+                        </p>
                         </div>
                     </div>
                 ))}

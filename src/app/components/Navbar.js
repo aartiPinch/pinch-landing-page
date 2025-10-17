@@ -9,7 +9,7 @@ export default function Navbar() {
         <img
           src="/logo-pinch.png"
           alt="Pinch Logo"
-          className="w-[128px] h-[40px] opacity-100"
+          className="w-[128px] h-[55px] opacity-100"
           style={{ transform: 'rotate(0deg)' }}
         />
 
